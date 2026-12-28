@@ -1,0 +1,73 @@
+name: Humidifier
+products:
+  - id: n7na5sxxbev95ti1
+    manufacturer: Hiswelle
+    model: H786
+entities:
+  - entity: humidifier
+    class: humidifier
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 103
+        type: integer
+        optional: true
+        name: humidity
+        range:
+          min: 40
+          max: 90
+        mapping:
+          - step: 5
+      - id: 14
+        type: integer
+        name: current_humidity
+  - entity: select
+    name: Mist level
+    dps:
+      - id: 23
+        type: string
+        name: option
+        mapping:
+          - dps_val: level_1
+            value: "1"
+          - dps_val: level_2
+            value: "2"
+          - dps_val: level_3
+            value: "3"
+  - entity: switch
+    name: Sleep
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
+  - entity: switch
+    name: UV/Night Light
+    dps:
+      - id: 21
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Target humidity
+    dps:
+      - id: 104
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 12
+        type: integer
+        name: sensor
+        unit: F
+        class: measurement
+  - entity: number
+    name: Timer
+    dps:
+      - id: 22
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 12
+        unit: h
